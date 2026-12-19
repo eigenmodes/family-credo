@@ -430,7 +430,7 @@ async function fbLoad(){
   FB={app,auth,db:fs.getFirestore(app),fs};return FB;
 }
 function syncLine(){return {on:'מסונכרן. שינויים מופיעים אצל שניכם מיד',connecting:'מתחבר…',offline:'אין אינטרנט. השינויים יישלחו כשהחיבור יחזור',error:'תקלה בסנכרון, מנסה שוב'}[syncSt]||''}
-function setSync(s){syncSt=s;$('sdot').style.background=S.sync?({on:'#43a536',error:'#e8512f'}[s]||'#ffb020'):'transparent'}
+function setSync(s){syncSt=s;if(sheetKind==='share'&&S.sync){const n=$('sheet').querySelector('.note');if(n)n.textContent=syncLine()}$('sdot').style.background=S.sync?({on:'#43a536',error:'#e8512f'}[s]||'#ffb020'):'transparent'}
 function fail(e){setSync(navigator.onLine?'error':'offline');clearTimeout(retryT);retryT=setTimeout(syncStart,30000)}
 async function pushPhoto(){
   if(!S.sync||!FB_CFG||!S.photo)return;
