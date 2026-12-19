@@ -13,6 +13,16 @@ service cloud.firestore {
         && request.resource.data.credo is map
         && request.resource.data.u is number;
 
+      // family photo: lives only here, never in the public repo
+      match /media/{mid} {
+        allow get: if request.auth != null && fid.size() >= 20;
+        allow list, delete: if false;
+        allow create, update: if request.auth != null
+          && request.resource.data.keys().hasOnly(['data', 'u', 'by'])
+          && request.resource.data.data is string
+          && request.resource.data.data.size() < 900000;
+      }
+
       match /revisions/{rid} {
         allow read: if request.auth != null && fid.size() >= 20;
         allow create: if request.auth != null

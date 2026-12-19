@@ -38,6 +38,12 @@ svg.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
 .core{position:absolute;transform:translate(50%,-50%) rotate(-1.2deg);width:clamp(320px,26vw,380px);background:var(--paper);border-radius:var(--cut);box-shadow:var(--sh);padding:12px 12px 20px;text-align:center}
 .core .art{border-radius:var(--cut2);overflow:hidden;line-height:0;box-shadow:inset 0 0 0 1px rgba(19,49,92,.08)}
 .core .art svg{width:100%;height:auto}
+.core .art{position:relative}
+.core .art img{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;object-position:50% 40%}
+.core.has-photo{width:clamp(300px,23vw,350px)}
+.photoBtn{position:absolute;inset:auto 10px 10px auto;display:none;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border:0;border-radius:var(--cut2);background:var(--ink);color:#fff;font-size:14px;line-height:1;box-shadow:var(--sh-s)}
+.editing .photoBtn{display:flex}
+.photoBtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .core h1{font-family:Secular;font-weight:400;font-size:clamp(30px,2.5vw,38px);line-height:1.05;margin:16px 0 8px;text-shadow:2px 2px 0 var(--lemon)}
 .core .vision{display:block;width:100%;background:none;border:0;font-size:15px;line-height:1.6;color:var(--ink2);padding:2px 10px;text-wrap:balance;border-radius:8px}
 .core .fam{display:inline-block;margin-top:12px;font-size:13px;color:var(--ink);background:var(--lemon);padding:3px 12px;border:0;border-radius:var(--cut2);transform:rotate(1.5deg)}
@@ -161,7 +167,14 @@ svg.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 /* ---------- Firebase: paste the web app config here to turn on sync ---------- */
-const FB_CFG = null;
+const FB_CFG = {
+  apiKey: "AIzaSyDfoUM8Kf1dsQQm8SxM63-JTjOOruqJioQ",
+  authDomain: "family-credo.firebaseapp.com",
+  projectId: "family-credo",
+  storageBucket: "family-credo.firebasestorage.app",
+  messagingSenderId: "779426697713",
+  appId: "1:779426697713:web:df12e399cb907a33a3f450"
+};
 const SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
 
 /* ---------- seed content ---------- */
@@ -244,7 +257,7 @@ let editing=false,drawn=false;
 /* ---------- render ---------- */
 function render(){
   const c=S.credo;
-  let h=`<div class="core" data-p="core"><span class="tape" style="right:40%;--tr:-3deg"></span><div class="art">${ART}</div><h1>הבית שאנחנו בונים</h1><button class="vision" data-a="editVision" aria-label="עריכת החזון">${esc(c.vision)}</button><button class="fam" data-a="editFamily">${esc(c.family)}</button></div>`;
+  let h=`<div class="core${S.photo?" has-photo":""}" data-p="core"><span class="tape" style="right:40%;--tr:-3deg"></span><div class="art">${S.photo?`<img src="${S.photo}" alt="תמונת המשפחה">`:ART}<label class="photoBtn">${S.photo?'החלפת תמונה':'הוספת תמונה שלנו'}<input type="file" accept="image/*" id="photoIn" aria-label="בחירת תמונת משפחה"></label></div><h1>הבית שאנחנו בונים</h1><button class="vision" data-a="editVision" aria-label="עריכת החזון">${esc(c.vision)}</button><button class="fam" data-a="editFamily">${esc(c.family)}</button></div>`;
   GROUPS.forEach((g,gi)=>{
     const list=c[g.k]||[];
     h+=`<section class="group ${g.k==='values'?'':'wide'}${g.k==='values'&&list.length>7?' compact':''}" aria-label="${g.t}"><button class="cat" data-k="${g.k}" data-p="${g.k}:cat" data-a="addOpen" data-g="${g.k}" style="--c:${g.c};--t:${g.tc||'#fff'};--r:${g.r};--d:${gi}"><span class="ic" aria-hidden="true">${IC[g.k]}</span>${g.t}<em>${list.length}</em></button><div class="notes">`;
@@ -359,6 +372,14 @@ function joinSheet(fid){
 }
 
 /* ---------- actions ---------- */
+document.addEventListener('change',async e=>{
+  if(e.target.id!=='photoIn'||!e.target.files[0])return;
+  try{const data=await shrink(e.target.files[0]);S.photo=data;S.photoU=Date.now();saveLocal();render();pushPhoto();toast(S.sync?'התמונה נשמרה ותופיע אצל שניכם':'התמונה נשמרה במכשיר הזה')}
+  catch(err){toast('לא הצלחתי לטעון את התמונה. נסו תמונה אחרת')}
+});
+function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{
+  const M=1000,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);let q=.85,d=c.toDataURL('image/jpeg',q);while(d.length>700000&&q>.4){q-=.1;d=c.toDataURL('image/jpeg',q)}ok(d)};im.onerror=no;im.src=u})}
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,gk=b.dataset.g,id=b.dataset.id;
   switch(a){
@@ -411,6 +432,11 @@ async function fbLoad(){
 function syncLine(){return {on:'מסונכרן. שינויים מופיעים אצל שניכם מיד',connecting:'מתחבר…',offline:'אין אינטרנט. השינויים יישלחו כשהחיבור יחזור',error:'תקלה בסנכרון, מנסה שוב'}[syncSt]||''}
 function setSync(s){syncSt=s;$('sdot').style.background=S.sync?({on:'#43a536',error:'#e8512f'}[s]||'#ffb020'):'transparent'}
 function fail(e){setSync(navigator.onLine?'error':'offline');clearTimeout(retryT);retryT=setTimeout(syncStart,30000)}
+async function pushPhoto(){
+  if(!S.sync||!FB_CFG||!S.photo)return;
+  try{const {db,fs}=await fbLoad();await fs.setDoc(fs.doc(db,'families',S.sync.fid,'media','portrait'),{data:S.photo,u:S.photoU||Date.now(),by:S.me||''});S.sync.photoPushed=S.photoU;saveLocal()}catch(e){fail(e)}
+}
+let unsubP=null;
 async function pushNow(note){
   if(!S.sync||!FB_CFG)return;
   try{const {db,fs}=await fbLoad(),fam=fs.doc(db,'families',S.sync.fid),before=S.hist[0]&&S.hist[0].credo;
@@ -423,6 +449,9 @@ async function syncStart(){
   clearTimeout(retryT);if(!S.sync||!FB_CFG)return;
   if(!navigator.onLine){setSync('offline');return}
   try{setSync('connecting');const {db,fs}=await fbLoad();unsub&&unsub();
+    unsubP&&unsubP();unsubP=fs.onSnapshot(fs.doc(db,'families',S.sync.fid,'media','portrait'),snap=>{const d=snap.data();
+      if(d&&d.data&&(d.u||0)>(S.photoU||0)){S.photo=d.data;S.photoU=d.u;saveLocal();render()}
+      else if(S.photo&&(S.photoU||0)>(S.sync.photoPushed||0))pushPhoto()},()=>{});
     unsub=fs.onSnapshot(fs.doc(db,'families',S.sync.fid),snap=>{const d=snap.data();
       if(d&&d.credo&&(d.u||0)>(S.u||0)){S.credo=d.credo;S.u=d.u;saveLocal();render()}
       else if((S.u||0)>(S.sync.pushed||0))pushNow();
@@ -431,7 +460,7 @@ async function syncStart(){
 }
 function newFid(){const a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789',r=crypto.getRandomValues(new Uint8Array(28));return Array.from(r,x=>a[x%a.length]).join('')}
 const famUrl=()=>location.origin+location.pathname+'?join='+S.sync.fid;
-async function createFam(){S.sync={fid:newFid(),pushed:0};S.u=S.u||Date.now();saveLocal();await pushNow();syncStart();shareSheet()}
+async function createFam(){S.sync={fid:newFid(),pushed:0};S.u=S.u||Date.now();saveLocal();await pushNow();await pushPhoto();syncStart();shareSheet()}
 async function invite(){const url=famUrl(),txt='הזמנה למפת האני מאמין שלנו';
   try{if(navigator.share){await navigator.share({title:'הבית שאנחנו בונים',text:txt,url});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(txt+'\n'+url);toast('הקישור הועתק. אפשר להדביק בוואטסאפ')}catch(e){toast('לא הצלחתי להעתיק')}}
@@ -442,7 +471,7 @@ async function joinFam(v){
   toast('מתחבר…');
   try{const {db,fs}=await fbLoad(),snap=await fs.getDoc(fs.doc(db,'families',v));
     if(!snap.exists()){toast('לא מצאתי מפה עם הקוד הזה');return}
-    const d=snap.data();S.sync={fid:v,pushed:d.u||0};S.credo=d.credo;S.u=d.u||0;saveLocal();
+    const d=snap.data();S.sync={fid:v,pushed:d.u||0};S.credo=d.credo;S.u=d.u||0;S.photo=null;S.photoU=0;saveLocal();
     history.replaceState(null,'',location.pathname);closeSheet();render();syncStart();toast('הצטרפת למפה המשותפת');
   }catch(e){toast('לא הצלחתי להתחבר. כדאי לבדוק את הקישור')}
 }
