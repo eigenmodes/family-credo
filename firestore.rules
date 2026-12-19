@@ -1,0 +1,26 @@
+rules_version = '2';
+// Family credo map. Access = knowing the family code (28 random chars in the invite link).
+// Every visitor signs in anonymously in the background; no accounts, no passwords.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /families/{fid} {
+      // get only: nobody can list families, so a code cannot be discovered
+      allow get: if request.auth != null && fid.size() >= 20;
+      allow list, delete: if false;
+      allow create, update: if request.auth != null
+        && fid.size() >= 20
+        && request.resource.data.keys().hasOnly(['credo', 'u', 'by', 'su'])
+        && request.resource.data.credo is map
+        && request.resource.data.u is number;
+
+      match /revisions/{rid} {
+        allow read: if request.auth != null && fid.size() >= 20;
+        allow create: if request.auth != null
+          && request.resource.data.keys().hasOnly(['u', 'by', 'note', 'before'])
+          && request.resource.data.note is string
+          && request.resource.data.note.size() < 200;
+        allow update, delete: if false;
+      }
+    }
+  }
+}
