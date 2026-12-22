@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>המלאך שלא רצה לישון</title>
+<meta name="claude:search" content="A Hebrew children's picture book laid out like a printed reading book: paper pages in facing spreads, a watercolor painting with ragged painted edges on each page, large rounded type under it and page numbers. A little winged angel who does not want to sleep imagines sailing, a jungle, a playground in the clouds and a candy house. Bedtime story, storybook.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="fonts/fredoka.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+/* A printed picture book. A page is A4 portrait; on a wide screen and in print all sizes follow the page width (cqw). */
+@font-face{font-family:Fredoka;src:url(fonts/fredoka.ttf);font-weight:300 700;font-display:block}
+:root{color-scheme:light;--paper:#f9f5ea;--ink:#33284a;--say:#34509a}
+*{box-sizing:border-box;min-width:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#59639c;color:var(--ink);font:400 20px/1.65 Fredoka,Rubik,Arial,sans-serif;overflow-x:clip}
+h1,p{margin:0}p{text-wrap:pretty}b{font-weight:500;color:var(--say)}
+.page{position:relative;display:flex;flex-direction:column;background:var(--paper);overflow:hidden}
+.page>img{display:block;width:100%;height:auto}
+.t{display:grid;gap:.6em;align-content:center;flex:1;padding:4px 26px 20px}
+footer{text-align:center;font-size:16px;font-weight:500;color:#6d6385;padding-bottom:30px}
+.full{color:#fff3d2;background:#36407f}
+.full>img{position:absolute;inset:0;height:100%;object-fit:cover}
+.full h1,.full p{position:relative}
+.cover{aspect-ratio:210/297}
+.cover h1{padding-top:7%;text-align:center;font-weight:700;font-size:14.2vw;line-height:1.02}
+h1 span{display:block}
+.end{aspect-ratio:210/297;background:#444382;text-align:center;font-weight:500;gap:1.6vw;padding:8vw 7vw 0;font-size:6vw;line-height:1.3}
+.end p{text-wrap:balance}
+.end .small{font-size:.74em;font-weight:400}
+@media screen and (max-width:999px){main{max-width:640px;margin:auto}.cover h1{font-size:min(14.2vw,90px)}.end{font-size:min(6vw,38px);padding-top:min(8vw,52px)}}
+@media print,(min-width:1000px){
+.page{container-type:inline-size;aspect-ratio:210/297}
+.t{font-size:3.3cqw;line-height:1.55;gap:.55em;padding:0 8.5cqw}
+.long .t{font-size:2.95cqw;line-height:1.5;padding-inline:8cqw}
+.mid .t{font-size:3.1cqw;line-height:1.5}
+.sm>img{width:82%;margin:0 auto}
+footer{font-size:2.3cqw;padding-bottom:3.6cqw}
+.cover h1{font-size:14.2cqw;padding-top:6.5cqw}
+.end{padding:0;gap:0}
+.end p{font-size:5.7cqw;padding:1.4cqw 7cqw 0}.end .small{font-size:4.1cqw;padding-top:7.5cqw}
+}
+@media screen and (min-width:1000px){
+main{display:grid;grid-template-columns:1fr 1fr;row-gap:48px;max-width:1360px;margin:auto;padding:48px 32px}
+.cover{grid-column:1/-1;width:50%;justify-self:center;border-radius:10px}
+.page:nth-child(even){border-radius:0 10px 10px 0}.page:nth-child(n+2):nth-child(odd){border-radius:10px 0 0 10px}
+.page:nth-child(n+2)::after{content:"";position:absolute;inset-block:0;width:7%;pointer-events:none}
+.page:nth-child(even)::after{left:0;background:linear-gradient(to right,#33284a3d,#33284a00)}
+.page:nth-child(n+2):nth-child(odd)::after{right:0;background:linear-gradient(to left,#33284a3d,#33284a00)}
+}
+@page{size:210mm 297mm;margin:0}
+@media print{body{background:none}.page{width:210mm;height:297mm;break-after:page;break-inside:avoid}.page:last-child{break-after:auto}}
+</style>
+</head>
+<body>
+<main>
+<section class="page full cover">
+<img src="img/cover.jpg" alt="המלאך הקטן, עם כובע קפטן, מנופף מסירת מפרש">
+<h1><span>המלאך</span> <span>שלא רצה לישון</span></h1>
+</section>
+<article class="page " aria-label="עמוד 1">
+<img src="img/room.jpg" alt="אמא מלטפת את ראשו של המלאך הקטן, שיושב במיטה בידיים שלובות">
+<div class="t">
+<p>בכל ערב, כשהשמש שקעה והירח עלה בשמיים, אמא אמרה למלאך הקטן: <b>"מלאך שלי, הגיע הזמן לישון."</b></p>
+<p>ובכל ערב המלאך כעס מחדש. <b>"אבל אמא! יש כל כך הרבה דברים שאני רוצה לעשות. איך זה שכל יום נגמר לפני שאני מספיק הכול?"</b></p>
+<p>אמא ליטפה את ראשו ואמרה: <b>"כדי שיהיה לך כוח לכל ההרפתקאות שלך, אתה צריך לנוח. מחר מחכה לך יום חדש."</b></p>
+<p>היא כיסתה אותו בשמיכה, נשקה למצחו ואיחלה לו לילה טוב.</p>
+</div>
+<footer>1</footer>
+</article>
+<article class="page " aria-label="עמוד 2">
+<img src="img/lamp.jpg" alt="עששית דולקת על השידה ליד המיטה">
+<div class="t">
+<p>החדר היה שקט, אבל המחשבות של המלאך לא נחו לרגע. הוא כל כך רצה לצאת להרפתקה, לגלות מקומות חדשים ולראות דברים שעוד לא ראה.</p>
+<p><b>"אוף, הלוואי שיכולתי עכשיו להפליג בים..."</b></p>
+<p>הוא עצם את עיניו וניסה לדמיין איך זה מרגיש: את הרוח על פניו, את רחש הגלים, את הסירה המתנדנדת.</p>
+<p><b>"רגע... אני ממש יכול לראות את זה!"</b></p>
+<p>חיוך קטן עלה על פניו. <b>"מה עוד אני יכול לדמיין?"</b></p>
+</div>
+<footer>2</footer>
+</article>
+<article class="page " aria-label="עמוד 3">
+<img src="img/sea.jpg" alt="הקפטן הקטן מנופף מסירת מפרש, ושלושה דולפינים קופצים סביבו" loading="lazy">
+<div class="t">
+<p>והנה הוא בלב ים! קפטן של סירת מפרש קטנה, בים כחול, גדול ורחב.</p>
+<p>הרוח מילאה את המפרשים והגלים טלטלו את סירתו. גל גדול מימין, גל גדול משמאל, וטיפות מים מלוחות ניתזו על אפו.</p>
+<p>לפתע קפץ מתוך המים דולפין, ואחריו עוד אחד ועוד אחד. המלאך נופף להם לשלום, והם ליוו את סירתו בין הגלים.</p>
+<p>כך הפליג הקפטן הקטן, עד שהגיע לארץ רחוקה שאיש עוד לא גילה.</p>
+</div>
+<footer>3</footer>
+</article>
+<article class="page long" aria-label="עמוד 4">
+<img src="img/jungle.jpg" alt="המלאך רוכב על פיל בג'ונגל, סביבו ג'ירפה, אריה, זברה, סוריקטות ואקסולוטל ורוד" loading="lazy">
+<div class="t">
+<p>בארץ הרחוקה היה ג'ונגל מופלא, ובו חיו יחד כל החיות שהמלאך אהב. אריה וזברה שיחקו תופסת, פיל וג'ירפה שיחקו בכדור, וחבורת סוריקטות קטנות הציצה מתוך מחילה.</p>
+<p><b>"שלום! רוצה לשחק איתנו?"</b> שאלה הג'ירפה. המלאך פער את עיניו בהפתעה. הוא הבין כל מילה! בג'ונגל הזה, כל החיות דיברו בשפה שלו.</p>
+<p>הפיל הרים אותו בחדקו והושיב אותו על גבו, הג'ירפה קטפה עבורו פרי מצמרת העץ, והסוריקטות הזמינו אותו למשחק מחבואים. ליד הבריכה חיכה לו אקסולוטל ורוד, שלימד אותו איך לעשות בועות במים.</p>
+<p>המלאך צחק והשתולל עם חבריו החדשים. כמה נפלא היה לגלות שבג'ונגל שלו, אפילו אריה וזברה יכולים להיות החברים הכי טובים.</p>
+</div>
+<footer>4</footer>
+</article>
+<article class="page mid" aria-label="עמוד 5">
+<img src="img/playground.jpg" alt="המלאך על ענן עם כוכב ביד, סביבו מגלשה מהשמש, נדנדות, סולם וקרוסלה" loading="lazy">
+<div class="t">
+<p>ואם כבר אפשר לדמיין הכול, למה לא לדמיין את גן השעשועים הגדול ביותר בעולם?</p>
+<p>גן שעשועים עם מגלשה שמתחילה בשמש ומסתיימת על האדמה, נדנדות שמדגדגות את העננים וקרוסלה שבכל סיבוב מקיפה את כדור הארץ.</p>
+<p>המלאך התגלש בין קרני השמש, התנדנד עד שהעננים דגדגו את כפות רגליו והסתובב סביב העולם שלוש פעמים, עד שראשו הסתחרר.</p>
+<p>ואז טיפס על סולם גבוה־גבוה, עד שהצליח לקטוף כוכב מהשמיים. הוא התיישב על ענן רך והביט בעולם שמתחתיו.</p>
+</div>
+<footer>5</footer>
+</article>
+<article class="page " aria-label="עמוד 6">
+<img src="img/candy.jpg" alt="בית משוקולד עם גג עוגיות ועצי סוכריות על מקל, על הענן של המלאך" loading="lazy">
+<div class="t">
+<p>הענן היה לבן ורך, ממש כמו צמר גפן מתוק.</p>
+<p><b>"ומה אם היה לי בית שלם שעשוי מממתקים?"</b></p>
+<p>איזה בית מופלא זה היה! קירות מקוביות שוקולד, גג מעוגיות, דלת מוופל פריך וחלונות מסוכריות צבעוניות. בגינה צמחו עצי סוכריות על מקל ופרחים מסוכריות גומי.</p>
+<p>המלאך נגס בפינת החלון וצחק. מזל שבבית כזה לא צריך לבקש רשות לפני שאוכלים את הקירות!</p>
+</div>
+<footer>6</footer>
+</article>
+<article class="page " aria-label="עמוד 7">
+<img src="img/marsh.jpg" alt="מיטת מרשמלו עם שמיכה מצמר גפן מתוק ורוד" loading="lazy">
+<div class="t">
+<p>בחדר השינה חיכתה לו מיטת מרשמלו רכה, ועליה שמיכה מצמר גפן מתוק.</p>
+<p>המלאך נשכב במיטה וחייך. היו עוד כל כך הרבה עולמות שרצה לגלות. ארמונות מתחת למים, ערים של צעצועים ואפילו ארץ שבה כולם הולכים על הידיים.</p>
+</div>
+<footer>7</footer>
+</article>
+<article class="page " aria-label="עמוד 8">
+<img src="img/window.jpg" alt="הירח מציץ מבעד לחלון חדר השינה" loading="lazy">
+<div class="t">
+<p>ופתאום הוא פקח את עיניו.</p>
+<p>מעליו הייתה תקרת חדרו, לצידו הכרית המוכרת, ומבעד לחלון הציץ הירח.</p>
+<p>הוא עצם שוב את עיניו,</p>
+</div>
+<footer>8</footer>
+</article>
+<article class="page sm" aria-label="עמוד 9">
+<img src="img/house.jpg" alt="בית הממתקים, עדיין במקומו על הענן" loading="lazy">
+<div class="t">
+<p>והנה בית הממתקים עדיין היה שם!</p>
+<p>המלאך חייך חיוך גדול. איזה סוד נפלא הוא גילה! בתוך ראשו הקטן הסתתר עולם כל כך גדול.</p>
+<p>עולם שהיה רק שלו, ושתמיד יוכל לחזור אליו.</p>
+</div>
+<footer>9</footer>
+</article>
+<article class="page " aria-label="עמוד 10">
+<img src="img/teddy.jpg" alt="דובי, כוכב מחייך וספר פתוח על הרצפה ליד המיטה" loading="lazy">
+<div class="t">
+<p>המלאך התכרבל בשמיכתו.</p>
+<p><b>"מחר אמציא לי עוד הרפתקה,"</b> לחש לעצמו.</p>
+<p>הפעם הוא לא הצטער שהיום נגמר.</p>
+<p>ולאט־לאט, בין הרפתקה להרפתקה, שקע בשינה מתוקה.</p>
+</div>
+<footer>10</footer>
+</article>
+<article class="page " aria-label="עמוד 11">
+<img src="img/mom.jpg" alt="אמא רוכנת בחיוך, ומאחוריה הירח בחלון" loading="lazy">
+<div class="t">
+<p>למחרת בערב, כשהשמש שקעה והירח עלה בשמיים, אמא שוב אמרה: <b>"מלאך שלי, הגיע הזמן לישון."</b></p>
+<p>אבל הפעם המלאך מיהר אל מיטתו.</p>
+<p><b>"מה קרה?"</b> שאלה אמא בחיוך.</p>
+<p><b>"מחכות לי המון הרפתקאות, אמא!"</b></p>
+<p>הוא חיבק אותה, נשק לה ועצם את עיניו.</p>
+</div>
+<footer>11</footer>
+</article>
+<section class="page full end">
+<img src="img/end.jpg" alt="המלאך יושב על ענן ומחזיק כוכב" loading="lazy">
+<p class="small">כי המלאך הקטן גילה סוד נפלא:</p>
+<p>יש הרפתקאות שמתחילות כשפוקחים את העיניים,</p>
+<p>ויש הרפתקאות שמתחילות דווקא כשעוצמים אותן.</p>
+</section>
+</main>
+</body>
+</html>
